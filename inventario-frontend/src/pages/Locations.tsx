@@ -11,10 +11,7 @@ export default function Locations() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return locations;
-    return locations.filter(l =>
-      l.name.toLowerCase().includes(q) ||
-      l.type.toLowerCase().includes(q)
-    );
+    return locations.filter((l) => l.name.toLowerCase().includes(q) || l.type.toLowerCase().includes(q));
   }, [locations, query]);
 
   function startCreate() {
@@ -30,21 +27,28 @@ export default function Locations() {
 
   function save() {
     if (!editing) return;
-    const has = locations.some(i => i.id === editing.id);
+    const has = locations.some((i) => i.id === editing.id);
     if (has) updateLocation(editing);
     else addLocation(editing);
     setEditing(null);
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-semibold">Ubicaciones</h2>
-        <button className="px-3 py-2 rounded bg-black text-white" onClick={startCreate}>Nueva ubicación</button>
+        <button className="px-3 py-2 rounded bg-purple-600 text-white hover:bg-purple-700 transition-colors" onClick={startCreate}>
+          Nueva ubicación
+        </button>
       </div>
 
       <div className="flex gap-3 items-center">
-        <input placeholder="Buscar por nombre o tipo" value={query} onChange={(e) => setQuery(e.target.value)} className="border rounded px-3 py-2 w-full" />
+        <input
+          placeholder="Buscar por nombre o tipo"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="border rounded px-3 py-2 w-full"
+        />
       </div>
 
       <table className="w-full text-sm border border-neutral-200 rounded overflow-hidden">
@@ -59,40 +63,54 @@ export default function Locations() {
           </tr>
         </thead>
         <tbody>
-          {filtered.map(l => (
-            <tr key={l.id} className="odd:bg-white even:bg-neutral-50">
+          {filtered.map((l) => (
+            <tr key={l.id} className="odd:bg-white even:bg-neutral-50 hover:bg-purple-50 transition-colors">
               <td className="p-2 border-b">{l.name}</td>
               <td className="p-2 border-b">{l.type === 'store' ? 'Tienda' : 'Bodega'}</td>
               <td className="p-2 border-b">{l.address}</td>
               <td className="p-2 border-b">{l.phone}</td>
               <td className="p-2 border-b">{l.isActive ? 'Activa' : 'Inactiva'}</td>
               <td className="p-2 border-b space-x-2">
-                <button className="px-2 py-1 rounded border" onClick={() => setEditing(l)}>Editar</button>
-                <button className="px-2 py-1 rounded border text-red-600" onClick={() => deleteLocation(l.id)}>Eliminar</button>
+                <button className="px-2 py-1 rounded border transition-colors hover:bg-neutral-100" onClick={() => setEditing(l)}>
+                  Editar
+                </button>
+                <button className="px-2 py-1 rounded border text-red-600 transition-colors hover:bg-red-50" onClick={() => deleteLocation(l.id)}>
+                  Eliminar
+                </button>
               </td>
             </tr>
           ))}
           {filtered.length === 0 && (
             <tr>
-              <td className="p-3 text-center text-neutral-500" colSpan={6}>Sin resultados</td>
+              <td className="p-3 text-center text-neutral-500" colSpan={6}>
+                Sin resultados
+              </td>
             </tr>
           )}
         </tbody>
       </table>
 
       {editing && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded shadow-lg w-full max-w-2xl p-4 space-y-4">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white rounded shadow-lg w-full max-w-2xl p-4 space-y-4 animate-scale-in">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-medium">{locations.some(i => i.id === editing.id) ? 'Editar' : 'Nueva'} ubicación</h3>
-              <button onClick={() => setEditing(null)} className="text-neutral-600">Cerrar</button>
+              <h3 className="text-lg font-medium">
+                {locations.some((i) => i.id === editing.id) ? 'Editar' : 'Nueva'} ubicación
+              </h3>
+              <button onClick={() => setEditing(null)} className="text-neutral-600 transition-colors hover:text-black">
+                Cerrar
+              </button>
             </div>
 
             <Section title="Datos de la ubicación">
               <TextInput label="Nombre" value={editing.name} onChange={(v) => setEditing({ ...editing, name: v })} />
               <label className="block text-sm">
                 <div className="text-neutral-700 mb-1">Tipo</div>
-                <select className="w-full rounded border border-neutral-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-400" value={editing.type} onChange={(e) => setEditing({ ...editing, type: (e.target as HTMLSelectElement).value as any })}>
+                <select
+                  className="w-full rounded border border-neutral-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-400"
+                  value={editing.type}
+                  onChange={(e) => setEditing({ ...editing, type: (e.target as HTMLSelectElement).value as any })}
+                >
                   <option value="store">Tienda</option>
                   <option value="warehouse">Bodega</option>
                 </select>
@@ -105,8 +123,12 @@ export default function Locations() {
             </Section>
 
             <div className="flex justify-end gap-2">
-              <button className="px-3 py-2 rounded border" onClick={() => setEditing(null)}>Cancelar</button>
-              <button className="px-3 py-2 rounded bg-black text-white" onClick={save}>Guardar</button>
+              <button className="px-3 py-2 rounded border transition-colors hover:bg-neutral-100" onClick={() => setEditing(null)}>
+                Cancelar
+              </button>
+              <button className="px-3 py-2 rounded bg-purple-600 text-white hover:bg-purple-700 transition-colors" onClick={save}>
+                Guardar
+              </button>
             </div>
           </div>
         </div>

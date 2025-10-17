@@ -6,27 +6,76 @@ export default function Layout() {
       <aside className="border-r border-neutral-200 bg-neutral-50 p-4">
         <h1 className="text-xl font-semibold mb-4">Inventario</h1>
         <nav className="space-y-2 text-sm">
-          <NavLink to="/" className={({ isActive }) =>
-            `block rounded px-3 py-2 hover:bg-neutral-100 ${isActive ? 'bg-neutral-200 font-medium' : ''}`
-          }>Dashboard</NavLink>
-          <NavLink to="/items" className={({ isActive }) =>
-            `block rounded px-3 py-2 hover:bg-neutral-100 ${isActive ? 'bg-neutral-200 font-medium' : ''}`
-          }>Artículos</NavLink>
-          <NavLink to="/locations" className={({ isActive }) =>
-            `block rounded px-3 py-2 hover:bg-neutral-100 ${isActive ? 'bg-neutral-200 font-medium' : ''}`
-          }>Ubicaciones</NavLink>
-          <NavLink to="/inventory" className={({ isActive }) =>
-            `block rounded px-3 py-2 hover:bg-neutral-100 ${isActive ? 'bg-neutral-200 font-medium' : ''}`
-          }>Inventario</NavLink>
-          <NavLink to="/receiving" className={({ isActive }) =>
-            `block rounded px-3 py-2 hover:bg-neutral-100 ${isActive ? 'bg-neutral-200 font-medium' : ''}`
-          }>Recepción</NavLink>
-          <NavLink to="/transfers" className={({ isActive }) =>
-            `block rounded px-3 py-2 hover:bg-neutral-100 ${isActive ? 'bg-neutral-200 font-medium' : ''}`
-          }>Transferencias</NavLink>
-          <NavLink to="/purchase-orders" className={({ isActive }) =>
-            `block rounded px-3 py-2 hover:bg-neutral-100 ${isActive ? 'bg-neutral-200 font-medium' : ''}`
-          }>Órdenes de compra</NavLink>
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              `block rounded px-3 py-2 transition-all duration-200 hover:bg-white hover:text-purple-600 hover:translate-x-0.5 ${
+                isActive ? 'bg-purple-100 text-purple-700 font-medium' : 'text-black'
+              }`
+            }
+          >
+            Dashboard
+          </NavLink>
+          <NavLink
+            to="/items"
+            className={({ isActive }) =>
+              `block rounded px-3 py-2 transition-all duration-200 hover:bg-white hover:text-purple-600 hover:translate-x-0.5 ${
+                isActive ? 'bg-purple-100 text-purple-700 font-medium' : 'text-black'
+              }`
+            }
+          >
+            Artículos
+          </NavLink>
+          <NavLink
+            to="/locations"
+            className={({ isActive }) =>
+              `block rounded px-3 py-2 transition-all duration-200 hover:bg-white hover:text-purple-600 hover:translate-x-0.5 ${
+                isActive ? 'bg-purple-100 text-purple-700 font-medium' : 'text-black'
+              }`
+            }
+          >
+            Ubicaciones
+          </NavLink>
+          <NavLink
+            to="/inventory"
+            className={({ isActive }) =>
+              `block rounded px-3 py-2 transition-all duration-200 hover:bg-white hover:text-purple-600 hover:translate-x-0.5 ${
+                isActive ? 'bg-purple-100 text-purple-700 font-medium' : 'text-black'
+              }`
+            }
+          >
+            Inventario
+          </NavLink>
+          <NavLink
+            to="/receiving"
+            className={({ isActive }) =>
+              `block rounded px-3 py-2 transition-all duration-200 hover:bg-white hover:text-purple-600 hover:translate-x-0.5 ${
+                isActive ? 'bg-purple-100 text-purple-700 font-medium' : 'text-black'
+              }`
+            }
+          >
+            Recepción
+          </NavLink>
+          <NavLink
+            to="/transfers"
+            className={({ isActive }) =>
+              `block rounded px-3 py-2 transition-all duration-200 hover:bg-white hover:text-purple-600 hover:translate-x-0.5 ${
+                isActive ? 'bg-purple-100 text-purple-700 font-medium' : 'text-black'
+              }`
+            }
+          >
+            Transferencias
+          </NavLink>
+          <NavLink
+            to="/purchase-orders"
+            className={({ isActive }) =>
+              `block rounded px-3 py-2 transition-all duration-200 hover:bg-white hover:text-purple-600 hover:translate-x-0.5 ${
+                isActive ? 'bg-purple-100 text-purple-700 font-medium' : 'text-black'
+              }`
+            }
+          >
+            Órdenes de compra
+          </NavLink>
         </nav>
       </aside>
       <main className="p-6">

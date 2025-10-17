@@ -11,9 +11,8 @@ export default function Items() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
-    return items.filter(i =>
-      i.sku.toLowerCase().includes(q) ||
-      i.name.toLowerCase().includes(q)
+    return items.filter(
+      (i) => i.sku.toLowerCase().includes(q) || i.name.toLowerCase().includes(q),
     );
   }, [items, query]);
 
@@ -33,21 +32,28 @@ export default function Items() {
 
   function save() {
     if (!editing) return;
-    const has = items.some(i => i.id === editing.id);
+    const has = items.some((i) => i.id === editing.id);
     if (has) updateItem(editing);
     else addItem(editing);
     setEditing(null);
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-semibold">Artículos</h2>
-        <button className="px-3 py-2 rounded bg-black text-white" onClick={startCreate}>Nuevo artículo</button>
+        <button className="px-3 py-2 rounded bg-purple-600 text-white hover:bg-purple-700 transition-colors" onClick={startCreate}>
+          Nuevo artículo
+        </button>
       </div>
 
       <div className="flex gap-3 items-center">
-        <input placeholder="Buscar por SKU o nombre" value={query} onChange={(e) => setQuery(e.target.value)} className="border rounded px-3 py-2 w-full" />
+        <input
+          placeholder="Buscar por SKU o nombre"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="border rounded px-3 py-2 w-full"
+        />
       </div>
 
       <table className="w-full text-sm border border-neutral-200 rounded overflow-hidden">
@@ -64,8 +70,8 @@ export default function Items() {
           </tr>
         </thead>
         <tbody>
-          {filtered.map(i => (
-            <tr key={i.id} className="odd:bg-white even:bg-neutral-50">
+          {filtered.map((i) => (
+            <tr key={i.id} className="odd:bg-white even:bg-neutral-50 hover:bg-purple-50 transition-colors">
               <td className="p-2 border-b">{i.sku}</td>
               <td className="p-2 border-b">{i.name}</td>
               <td className="p-2 border-b">{i.minQuantity ?? 0}</td>
@@ -74,25 +80,35 @@ export default function Items() {
               <td className="p-2 border-b">${i.salePrice.toFixed(2)}</td>
               <td className="p-2 border-b">{i.isActive ? 'Activo' : 'Inactivo'}</td>
               <td className="p-2 border-b space-x-2">
-                <button className="px-2 py-1 rounded border" onClick={() => setEditing(i)}>Editar</button>
-                <button className="px-2 py-1 rounded border text-red-600" onClick={() => deleteItem(i.id)}>Eliminar</button>
+                <button className="px-2 py-1 rounded border transition-colors hover:bg-neutral-100" onClick={() => setEditing(i)}>
+                  Editar
+                </button>
+                <button className="px-2 py-1 rounded border text-red-600 transition-colors hover:bg-red-50" onClick={() => deleteItem(i.id)}>
+                  Eliminar
+                </button>
               </td>
             </tr>
           ))}
           {filtered.length === 0 && (
             <tr>
-              <td className="p-3 text-center text-neutral-500" colSpan={8}>Sin resultados</td>
+              <td className="p-3 text-center text-neutral-500" colSpan={8}>
+                Sin resultados
+              </td>
             </tr>
           )}
         </tbody>
       </table>
 
       {editing && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded shadow-lg w-full max-w-2xl p-4 space-y-4">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white rounded shadow-lg w-full max-w-2xl p-4 space-y-4 animate-scale-in">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-medium">{items.some(i => i.id === editing.id) ? 'Editar' : 'Nuevo'} artículo</h3>
-              <button onClick={() => setEditing(null)} className="text-neutral-600">Cerrar</button>
+              <h3 className="text-lg font-medium">
+                {items.some((i) => i.id === editing.id) ? 'Editar' : 'Nuevo'} artículo
+              </h3>
+              <button onClick={() => setEditing(null)} className="text-neutral-600 transition-colors hover:text-black">
+                Cerrar
+              </button>
             </div>
 
             <Section title="Información básica">
@@ -112,8 +128,12 @@ export default function Items() {
             </Section>
 
             <div className="flex justify-end gap-2">
-              <button className="px-3 py-2 rounded border" onClick={() => setEditing(null)}>Cancelar</button>
-              <button className="px-3 py-2 rounded bg-black text-white" onClick={save}>Guardar</button>
+              <button className="px-3 py-2 rounded border transition-colors hover:bg-neutral-100" onClick={() => setEditing(null)}>
+                Cancelar
+              </button>
+              <button className="px-3 py-2 rounded bg-purple-600 text-white hover:bg-purple-700 transition-colors" onClick={save}>
+                Guardar
+              </button>
             </div>
           </div>
         </div>
